@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Bakery & Sweets Corner | Janakpur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFBF4;
+    --saffron: #E8891A;
+    --deep-saffron: #C4680A;
+    --crimson: #8B1A1A;
+    --gold: #D4A017;
+    --dark-brown: #2C1A0E;
+    --mid-brown: #5C3317;
+    --text-dark: #1A0E06;
+    --text-mid: #4A2E14;
+    --text-light: #8B6A42;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  .mandala-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    background-image:
+      radial-gradient(circle at 20% 50%, var(--saffron) 1px, transparent 1px),
+      radial-gradient(circle at 80% 20%, var(--crimson) 1px, transparent 1px),
+      radial-gradient(circle at 60% 80%, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(253, 246, 236, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 4px 30px rgba(44,26,14,0.12); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 48px;
+    width: auto;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-logo-text .en {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    line-height: 1.1;
+  }
+
+  .nav-logo-text .np {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--saffron);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: white !important;
+    padding: 8px 20px !important;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--deep-saffron) !important; color: white !important; }
+
+  #hero {
+    min-height: 100vh;
+    background: var(--dark-brown);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(212,160,23,0.03) 40px,
+        rgba(212,160,23,0.03) 41px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(212,160,23,0.03) 40px,
+        rgba(212,160,23,0.03) 41px
+      );
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,137,26,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 5% 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-eyebrow span {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-eyebrow .line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title .accent {
+    color: var(--saffron);
+    font-style: italic;
+  }
+
+  .hero-subtitle-np {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: rgba(212,160,23,0.7);
+    margin-bottom: 24px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(253,246,236,0.65);
+    margin-bottom: 40px;
+    max-width: 460px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--saffron);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--deep-saffron);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,137,26,0.4);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--cream);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(253,246,236,0.3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s 0.6s forwards;
+  }
+
+  .hero-logo-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-logo-ring {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,0.2);
+    position: absolute;
+    animation: rotate 20s linear infinite;
+  }
+
+  .hero-logo-ring::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-logo-ring-2 {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,137,26,0.15);
+    position: absolute;
+    animation: rotate 15s linear infinite reverse;
+  }
+
+  .hero-logo-img {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow:
+      0 0 0 8px rgba(212,160,23,0.1),
+      0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(253,246,236,0.08);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 0.75rem;
+    color: rgba(253,246,236,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  section { padding: 100px 5%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-eyebrow span {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 500;
+  }
+
+  .section-eyebrow .line {
+    width: 30px; height: 1px;
+    background: var(--saffron);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--dark-brown);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  #about {
+    background: var(--warm-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-image-stack {
+    position: relative;
+    height: 500px;
+  }
+
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 80%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(44,26,14,0.2);
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 55%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 4px solid var(--warm-white);
+    box-shadow: 0 12px 40px rgba(44,26,14,0.15);
+  }
+
+  .about-badge {
+    position: absolute;
+    top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+    background: var(--saffron);
+    color: white;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.1;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(232,137,26,0.4);
+    z-index: 2;
+  }
+
+  .about-badge small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 24px;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .highlight-icon {
+    width: 36px; height: 36px;
+    background: rgba(232,137,26,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .highlight-text .label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--dark-brown);
+    margin-bottom: 2px;
+  }
+
+  .highlight-text .val {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  #menu {
+    background: var(--cream);
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .menu-inner { max-width: 1200px; margin: 0 auto; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 2px solid rgba(44,26,14,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .menu-card {
+    background: var(--warm-white);
+    padding: 40px 32px;
+    position: relative;
+    transition: all 0.4s;
+    cursor: default;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--saffron);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .menu-card:hover { background: var(--dark-brown); }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card:hover .menu-card-title { color: var(--cream); }
+  .menu-card:hover .menu-card-desc { color: rgba(253,246,236,0.6); }
+  .menu-card:hover .menu-card-emoji { transform: scale(1.2) rotate(5deg); }
+
+  .menu-card-emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 20px;
+    transition: transform 0.4s;
+  }
+
+  .menu-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 10px;
+    transition: color 0.4s;
+  }
+
+  .menu-card-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-light);
+    transition: color 0.4s;
+  }
+
+  #gallery {
+    background: var(--dark-brown);
+    padding-bottom: 80px;
+  }
+
+  #gallery .section-title { color: var(--cream); }
+  #gallery .section-eyebrow span { color: var(--gold); }
+  #gallery .section-eyebrow .line { background: var(--gold); }
+  #gallery .section-subtitle { color: rgba(253,246,236,0.5); }
+
+  .gallery-masonry {
+    max-width: 1200px;
+    margin: 0 auto;
+    columns: 3;
+    column-gap: 16px;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+  }
+
+  .gallery-item::after {
+    content: '🔍';
+    position: absolute;
+    inset: 0;
+    background: rgba(44,26,14,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item:hover::after { opacity: 1; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .lightbox.open { opacity: 1; pointer-events: all; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .lightbox-close:hover { opacity: 1; }
+
+  #info {
+    background: var(--warm-white);
+  }
+
+  .info-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 36px;
+    border: 1px solid rgba(44,26,14,0.06);
+    box-shadow: 0 4px 20px rgba(44,26,14,0.04);
+  }
+
+  .info-card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .info-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .info-row .icon { font-size: 0.9rem; margin-top: 2px; flex-shrink: 0; }
+
+  .info-row .text {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .info-row .text a {
+    color: var(--saffron);
+    text-decoration: none;
+  }
+
+  .info-row .text a:hover { text-decoration: underline; }
+
+  .hours-grid {
+    display: grid;
+    gap: 6px;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(44,26,14,0.05);
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+
+  .hours-row .day { font-weight: 500; color: var(--dark-brown); }
+  .hours-row .time { color: var(--saffron); font-weight: 500; }
+
+  .badge-open {
+    display: inline-block;
+    background: rgba(34,197,94,0.1);
+    color: #16a34a;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+    margin-left: 8px;
+  }
+
+  #location {
+    background: var(--cream);
+    padding-bottom: 0;
+  }
+
+  .location-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map-container {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(44,26,14,0.12);
+    height: 420px;
+    margin-top: 40px;
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  #contact {
+    background: linear-gradient(135deg, var(--crimson), var(--dark-brown));
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 100px 5%;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.02) 60px,
+      rgba(255,255,255,0.02) 61px
+    );
+  }
+
+  #contact .section-title { color: var(--cream); }
+  #contact .section-eyebrow span { color: var(--gold); }
+  #contact .section-eyebrow .line { background: var(--gold); }
+
+  .contact-desc {
+    color: rgba(253,246,236,0.7);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 16px auto 40px;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+
+  .btn-wa:hover {
+    background: #1ebe5b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+
+  .btn-call {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+  }
+
+  .btn-call:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+  }
+
+  footer {
+    background: var(--text-dark);
+    color: rgba(253,246,236,0.5);
+    padding: 48px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo img {
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,160,23,0.4);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  .footer-center {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer-right { font-size: 0.78rem; text-align: right; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--dark-brown);
+    display: block;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-right { order: -1; }
+    .hero-logo-ring, .hero-logo-ring-2 { width: 200px; height: 200px; }
+    .hero-logo-img { width: 160px; height: 160px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-image-stack { height: 350px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-masonry { columns: 2; }
+    .info-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 1; }
+    .about-highlights { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="https://i.ibb.co/0jCXFP8w/Full-Logo.jpg" alt="Om Bakery Logo">
+    <div class="nav-logo-text">
+      <span class="en">Om Bakery & Sweets</span>
+      <span class="np">ओम बेकरी र मिठाई कुना</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#info">Info</a></li>
+    <li><a href="#contact" class="nav-cta">Order Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu(this)" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="line"></div>
+        <span>Est. in Janakpur, Nepal</span>
+        <div class="line"></div>
+      </div>
+      <h1 class="hero-title">
+        Om<br><span class="accent">Bakery</span><br>&amp; Sweets
+      </h1>
+      <p class="hero-subtitle-np">ओम बेकरी र मिठाई कुना</p>
+      <p class="hero-desc">
+        Freshly baked bread, traditional sweets, and artisan pastries — crafted with love in the heart of Janakpur. Every bite carries the warmth of home.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/9779829795797" class="btn-primary" target="_blank">
+          💬 WhatsApp Order
+        </a>
+        <a href="#gallery" class="btn-outline">
+          📸 View Gallery
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">3.7★</div>
+          <div class="label">Rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">45+</div>
+          <div class="label">Reviews</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">8AM</div>
+          <div class="label">Opens Daily</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-ring"></div>
+        <div class="hero-logo-ring-2"></div>
+        <img src="https://i.ibb.co/0jCXFP8w/Full-Logo.jpg" alt="Om Bakery Logo" class="hero-logo-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-stack reveal">
+      <img src="https://i.ibb.co/8g7B28Nb/Screenshot-20260329-112921-Chrome.jpg" alt="Bakery" class="about-img-main">
+      <img src="https://i.ibb.co/JjgxTW81/Screenshot-20260329-112943-Chrome.jpg" alt="Sweets" class="about-img-accent">
+      <div class="about-badge">
+        Daily<br>Fresh<br><small>Baked</small>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-header" style="text-align:left; margin-bottom:32px;">
+        <div class="section-eyebrow">
+          <div class="line"></div>
+          <span>Our Story</span>
+        </div>
+        <h2 class="section-title">Where Every <em>Bite</em> Feels Like Home</h2>
+      </div>
+      <p class="about-text">
+        Nestled in the heart of Janakpur, Om Bakery & Sweets Corner brings you the finest baked goods and traditional Nepali sweets. From the first morning light till evening, our ovens stay warm so your mornings start with something truly special.
+      </p>
+      <p class="about-text">
+        We offer coffee, breakfast items, and a wide range of freshly prepared sweets — all made with care, quality ingredients, and a deep respect for the flavors our community loves.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">☕</div>
+          <div class="highlight-text">
+            <div class="label">Coffee & Beverages</div>
+            <div class="val">Hot & refreshing drinks</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🥐</div>
+          <div class="highlight-text">
+            <div class="label">Freshly Baked</div>
+            <div class="val">Bread, pastries & more</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🛵</div>
+          <div class="highlight-text">
+            <div class="label">Home Delivery</div>
+            <div class="val">Order via WhatsApp</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🧁</div>
+          <div class="highlight-text">
+            <div class="label">Traditional Sweets</div>
+            <div class="val">Classic Nepali mithai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="menu-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="line"></div>
+        <span>What We Offer</span>
+        <div class="line"></div>
+      </div>
+      <h2 class="section-title">Our <em>Specialties</em></h2>
+      <p class="section-subtitle">From dawn to dusk — handcrafted with fresh ingredients every day</p>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍞</span>
+        <div class="menu-card-title">Freshly Baked Breads</div>
+        <p class="menu-card-desc">Soft, crusty, and fragrant breads baked daily in our traditional ovens. Perfect for breakfast or a midday snack.</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍮</span>
+        <div class="menu-card-title">Traditional Sweets</div>
+        <p class="menu-card-desc">Classic Nepali mithai made with love — laddu, barfi, halwa, and more festive favorites for every occasion.</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">☕</span>
+        <div class="menu-card-title">Coffee & Drinks</div>
+        <p class="menu-card-desc">Start your morning right with a warm cup of coffee or chai. We brew it fresh, just the way you like it.</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🥐</span>
+        <div class="menu-card-title">Pastries & Cakes</div>
+        <p class="menu-card-desc">Butter croissants, cream rolls, and celebration cakes — beautifully crafted for everyday treats and special moments.</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🥞</span>
+        <div class="menu-card-title">Breakfast Menu</div>
+        <p class="menu-card-desc">A hearty morning spread including freshly toasted bread, eggs, and light bites to fuel your day the right way.</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">📦</span>
+        <div class="menu-card-title">Catering & Orders</div>
+        <p class="menu-card-desc">Planning an event? We take bulk orders for sweets and baked goods. Call or WhatsApp us for custom catering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">
+      <div class="line"></div>
+      <span>Gallery</span>
+      <div class="line"></div>
+    </div>
+    <h2 class="section-title" style="color:var(--cream)">A Glimpse of Our <em>World</em></h2>
+    <p class="section-subtitle">From our kitchen to your screen</p>
+  </div>
+  <div class="gallery-masonry reveal">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://i.ibb.co/8g7B28Nb/Screenshot-20260329-112921-Chrome.jpg" alt="Om Bakery">
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://i.ibb.co/JjgxTW81/Screenshot-20260329-112943-Chrome.jpg" alt="Om Bakery">
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://i.ibb.co/Y7VGbQ36/Screenshot-20260329-113007-Chrome.jpg" alt="Om Bakery">
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://i.ibb.co/QvVSLF6Y/Screenshot-20260329-113057-Chrome.jpg" alt="Om Bakery">
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://i.ibb.co/mwqygBx/Screenshot-20260329-113118-Chrome.jpg" alt="Om Bakery">
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<section id="info">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">
+      <div class="line"></div>
+      <span>Visit Us</span>
+      <div class="line"></div>
+    </div>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <p class="section-subtitle">We're open 7 days a week — come say hello</p>
+  </div>
+  <div class="info-grid reveal">
+    <div class="info-card">
+      <div class="info-card-icon">📍</div>
+      <div class="info-card-title">Location & Contact</div>
+      <div class="info-row">
+        <span class="icon">🗺️</span>
+        <div class="text">PWJG+H9H, Janakpur 45600, Nepal</div>
+      </div>
+      <div class="info-row">
+        <span class="icon">📞</span>
+        <div class="text"><a href="tel:041520488">041-520488</a></div>
+      </div>
+      <div class="info-row">
+        <span class="icon">💬</span>
+        <div class="text"><a href="https://wa.me/9779829795797" target="_blank">+977 9829795797 (WhatsApp)</a></div>
+      </div>
+      <div class="info-row">
+        <span class="icon">✉️</span>
+        <div class="text"><a href="mailto:harpk9890@gmail.com">harpk9890@gmail.com</a></div>
+      </div>
+      <div class="info-row">
+        <span class="icon">💵</span>
+        <div class="text">Cash only payments accepted</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🕐</div>
+      <div class="info-card-title">Opening Hours <span class="badge-open">Open Today</span></div>
+      <div class="hours-grid">
+        <div class="hours-row"><span class="day">Monday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Tuesday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Wednesday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Thursday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Friday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🚀</div>
+      <div class="info-card-title">Services</div>
+      <div class="info-row">
+        <span class="icon">🛵</span>
+        <div class="text">Home Delivery available — WhatsApp to order</div>
+      </div>
+      <div class="info-row">
+        <span class="icon">🏪</span>
+        <div class="text">Takeaway — grab and go convenience</div>
+      </div>
+      <div class="info-row">
+        <span class="icon">🍳</span>
+        <div class="text">Breakfast served every morning from 8 AM</div>
+      </div>
+      <div class="info-row">
+        <span class="icon">⚡</span>
+        <div class="text">Quick visit — in and out in minutes</div>
+      </div>
+      <div class="info-row">
+        <span class="icon">🎂</span>
+        <div class="text">Custom orders for celebrations & events</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location" style="padding-top:60px; padding-bottom:0;">
+  <div class="location-inner">
+    <div class="section-header reveal" style="margin-bottom:0;">
+      <div class="section-eyebrow">
+        <div class="line"></div>
+        <span>Find Us</span>
+        <div class="line"></div>
+      </div>
+      <h2 class="section-title">We're in <em>Janakpur</em></h2>
+    </div>
+    <div class="map-container reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=26.7314434,85.9259837&z=17&output=embed"
+        allowfullscreen
+        loading="lazy"
+        title="Om Bakery Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:16px;">
+      <div class="line"></div>
+      <span>Order Now</span>
+      <div class="line"></div>
+    </div>
+    <h2 class="section-title" style="color:var(--cream);">Craving Something <em>Delicious?</em></h2>
+    <p class="contact-desc">
+      Drop us a WhatsApp message or give us a call — we'll have it freshly packed and ready for you. Delivery or takeaway, your choice.
+    </p>
+    <div class="contact-actions">
+      <a href="https://wa.me/9779829795797?text=Hello%2C%20I%20would%20like%20to%20place%20an%20order%20from%20Om%20Bakery!" class="btn-wa" target="_blank">
+        💬 WhatsApp: 9829795797
+      </a>
+      <a href="tel:041520488" class="btn-call">
+        📞 Call: 041-520488
+      </a>
+      <a href="mailto:harpk9890@gmail.com" class="btn-call">
+        ✉️ Email Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="https://i.ibb.co/0jCXFP8w/Full-Logo.jpg" alt="Om Bakery">
+    <div>
+      <div class="footer-brand">Om Bakery & Sweets Corner</div>
+      <div style="font-size:0.75rem; color:rgba(253,246,236,0.4);">ओम बेकरी र मिठाई कुना</div>
+    </div>
+  </div>
+  <div class="footer-center">
+    <div class="footer-tagline">Baked with love, served with warmth ✨</div>
+    <div style="font-size:0.75rem;">© 2026 Om Bakery & Sweets Corner, Janakpur, Nepal</div>
+  </div>
+  <div class="footer-right">
+    <div>PWJG+H9H, Janakpur 45600</div>
+    <div style="margin-top:4px;">Open 7 days · 8 AM – 9 PM</div>
+  </div>
+</footer>
+
+<div id="mobile-nav" style="display:none; position:fixed; inset:0; background:var(--cream); z-index:999; flex-direction:column; align-items:center; justify-content:center; gap:32px;">
+  <button onclick="closeMenu()" style="position:absolute; top:24px; right:24px; font-size:1.8rem; background:none; border:none; cursor:pointer; color:var(--dark-brown);">✕</button>
+  <a href="#about" onclick="closeMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark-brown); text-decoration:none;">About</a>
+  <a href="#menu" onclick="closeMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark-brown); text-decoration:none;">Menu</a>
+  <a href="#gallery" onclick="closeMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark-brown); text-decoration:none;">Gallery</a>
+  <a href="#info" onclick="closeMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark-brown); text-decoration:none;">Info</a>
+  <a href="#contact" onclick="closeMenu()" class="btn-primary">Order Now</a>
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  function toggleMenu(btn) {
+    const nav = document.getElementById('mobile-nav');
+    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  function closeMenu() {
+    document.getElementById('mobile-nav').style.display = 'none';
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+  </html>
